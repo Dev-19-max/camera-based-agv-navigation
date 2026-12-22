@@ -2,6 +2,24 @@
 
 A workshop prototype for an automated guided vehicle (AGV) using OpenCV to follow a green path and detect ArUco markers. The navigation script sends left and right motor commands to an Arduino over a serial connection.
 
+## Tools and simulation
+
+The project work also used ROS 2 Humble and Gazebo for autonomous mobile robot (AMR) simulation, including simulated LiDAR. These tools supported exploration of robot navigation in simulation. The ROS workspace, Gazebo world files and LiDAR configuration are not included in this repository yet.
+
+| Tool | Role |
+| --- | --- |
+| ROS 2 Humble | Robotics middleware used in the AMR work |
+| Gazebo | Robot simulation environment |
+| Simulated LiDAR | Range sensing in the simulated environment |
+| OpenCV and NumPy | Camera processing, green-path detection and ArUco recognition |
+| Arduino and pyserial | Serial motor-command interface in the AGV navigation script |
+
+## Vision processing
+
+The camera pipeline converts frames to HSV, enhances the brightness channel with CLAHE and thresholds the calibrated green range. Morphological opening and closing reduce noise before contour selection. The navigation script samples the selected contour at horizontal scanlines to estimate lane position and heading. It uses lateral pixel error for proportional motor correction.
+
+ArUco detection uses the DICT_4X4_50 dictionary. The preview script in `tools/vision_preview.py` displays green-path and marker detections from a Windows camera. It does not send motor commands. Its displayed mapping assigns IDs 0 and 1 differently from `src/navigation.py`, so confirm marker assignments before using either mapping for hardware control.
+
 ## Demonstration
 
 [Watch the AGV workshop demonstration](media/videos/agv-workshop-demo.mp4)
@@ -43,4 +61,3 @@ To test marker detection independently, run `python tools/test_marker.py` or `py
 Certificate of completion for the Autonomous Navigation using AGVs and AMRs skill development programme, involving TiHAN, IIT Hyderabad.
 
 ![Training certificate](media/photos/tihan-certificate.png)
-
